@@ -1,0 +1,40 @@
+SITE GHL CONSUMÍVEIS — COMO COLOCAR NO AR
+
+0) MUDAR PRODUTOS, MEDIDAS E FOTOS
+   Tudo fica em dados/produtos.js. O começo do arquivo explica, passo a passo,
+   como adicionar, tirar ou mudar um produto. O site e as páginas de cada linha
+   leem desse arquivo; não é preciso mexer em mais nada.
+   Fotos novas: coloque o arquivo na pasta img/p e escreva o caminho no campo foto.
+
+1) PREENCHER OS DADOS DA LOJA
+   Abra index.html num editor de texto (Bloco de Notas, VS Code) e procure por "CONFIGURAÇÃO DA LOJA".
+   Preencha: whatsapp (só números, ex.: 5516999990000), email, endereco e horario.
+
+2) COMPLETAR OS CAMPOS DESTACADOS EM LARANJA
+   - index.html, seção "Quem somos": [ANO DE FUNDAÇÃO] e [CIDADE/REGIÃO]
+   - privacidade.html: [DATA], [RAZÃO SOCIAL], [CNPJ], [ENDEREÇO COMPLETO], [E-MAIL], [PRAZO]
+   Apague os colchetes ao preencher.
+
+3) DOMÍNIO
+   Em sitemap.xml e robots.txt, troque "https://www.SEU-DOMINIO.com.br" pelo domínio registrado.
+
+4) PUBLICAR NO NETLIFY (grátis)
+   - Acesse app.netlify.com/drop e arraste esta pasta inteira.
+   - Em Site configuration > Domain management, ligue o domínio do Registro.br.
+   - Em Forms > Form notifications > Add notification > Email notification,
+     coloque o e-mail da loja para receber os orçamentos.
+
+5) GOOGLE
+   - Cadastre o site no Google Search Console e envie o sitemap.xml.
+   - Crie ou atualize o Perfil da Empresa no Google com o link do site.
+
+ARQUIVOS
+   index.html ......................... página principal (catálogo, orçamento, contato)
+   tubos-conexoes-inox-304.html e outras 7 páginas, uma por linha de produto
+   privacidade.html ................... política de privacidade (LGPD)
+   catalogo-ghl.pdf ................... catálogo para download
+   favicon.svg, img/logo.svg .......... logo novo
+   assets/pages.css ................... visual das páginas de categoria
+   dados/produtos.js .................. lista de produtos (o arquivo para editar o catálogo)
+
+Revise a política de privacidade com o contador ou advogado da empresa antes de publicar.
