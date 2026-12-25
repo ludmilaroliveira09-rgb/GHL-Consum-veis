@@ -16,7 +16,7 @@ SITE GHL CONSUMÍVEIS — COMO COLOCAR NO AR
    Apague os colchetes ao preencher.
 
 3) DOMÍNIO
-   Em sitemap.xml e robots.txt, troque "https://www.SEU-DOMINIO.com.br" pelo domínio registrado.
+   Em sitemap.xml e robots.txt, troque "https://ghlconsumiveis.com.br" pelo domínio registrado.
 
 4) PUBLICAR NO NETLIFY (grátis)
    - Acesse app.netlify.com/drop e arraste esta pasta inteira.

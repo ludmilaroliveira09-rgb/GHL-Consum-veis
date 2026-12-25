@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área de orçamento para empresas | GHL Consumíveis</title>
+<meta name="description" content="Cadastre os dados da sua empresa, escolha produtos, medidas e quantidades e envie seu pedido de orçamento para a GHL Consumíveis por e-mail ou WhatsApp.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0C2461">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="GHL Consumíveis">
+<meta property="og:title" content="Área de orçamento para empresas | GHL Consumíveis"><meta property="og:description" content="Dados da empresa, produtos e envio do orçamento em 3 passos."><meta property="og:image" content="img/hero/inox.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+/* ===== Área de orçamento ===== */
+.oh{background:linear-gradient(120deg,var(--navy2),var(--navy));color:#fff;padding:26px 0 0}
+.oh h1{font-size:clamp(32px,6vw,48px)}
+.oh p{margin:6px 0 0;color:#cdd6ee;max-width:640px}
+.stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:22px}
+.stepper button{display:flex;align-items:center;gap:10px;padding:12px 12px 14px;background:rgba(255,255,255,.07);border:0;border-radius:10px 10px 0 0;color:#b9c4e0;font:600 15px/1.2 Barlow;text-align:left;cursor:pointer;border-bottom:4px solid transparent}
+.stepper button:disabled{cursor:default;opacity:.55}
+.stepper button .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font:800 17px/1 "Barlow Condensed"}
+.stepper button small{display:block;font-weight:500;font-size:12.5px;opacity:.8}
+.stepper button[aria-current=step]{background:var(--bg);color:var(--ink);border-bottom-color:var(--red)}
+.stepper button[aria-current=step] .n{background:var(--red)}
+.stepper button.done .n{background:#1f9d55}
+.stepper button.done .n::after{content:"✓"}.stepper button.done .n span{display:none}
+@media(max-width:600px){.stepper button{flex-direction:column;align-items:flex-start;gap:6px;font-size:13.5px;padding:10px 10px 12px}.stepper button small{display:none}}
+
+main.oa{padding:24px 0 110px}
+.pane[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h2{font-size:28px;margin-bottom:4px}
+.card .lead{margin:0 0 18px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.grid3{display:grid;grid-template-columns:2fr 1fr;gap:14px 16px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.full{grid-column:1/-1}
+.f label,.f .lab{display:block;font-weight:600;font-size:14.5px;margin-bottom:5px}
+.f label em{color:var(--red);font-style:normal}
+.f small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.f input,.f select,.f textarea,.srch input{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:16px Barlow}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus,.srch input:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(12,36,97,.15)}
+.f.err input,.f.err select{border-color:var(--red)}
+.f .msg{display:none;color:var(--red);font-size:13px;font-weight:600;margin-top:4px}.f.err .msg{display:block}
+.chk,.f label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--navy);flex:none}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 180px;display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:9px;padding:12px;cursor:pointer;font-weight:600;margin:0}
+.seg input{accent-color:var(--navy);width:18px;height:18px}
+.seg label:has(input:checked){border-color:var(--navy);background:var(--soft)}
+.sep{border:0;border-top:1px solid var(--line);margin:20px 0}
+.sec-t{font:800 19px/1.1 "Barlow Condensed";letter-spacing:.02em;color:var(--navy);text-transform:uppercase;margin:0 0 12px}
+:root[data-theme=dark] .sec-t{color:#9fb4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sec-t{color:#9fb4ee}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.btn.sec{background:var(--soft);color:var(--ink)}.btn.sec:hover{background:var(--line)}
+.btn.wa{background:#1fa855}.btn.wa:hover{background:#178a45}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.note{font-size:13.5px;color:var(--mut)}
+.alert{background:#fff4d6;color:#5b4300;border-radius:9px;padding:10px 14px;font-size:14.5px;margin:0 0 14px}
+:root[data-theme=dark] .alert{background:#3a3115;color:#f3dc9b}
+
+/* passo 2 */
+.l2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+@media(max-width:980px){.l2{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.srch{position:relative}
+.srch input{padding-left:44px;min-height:52px;font-size:17px}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.chips2{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips2::-webkit-scrollbar{display:none}
+.chips2 button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 14.5px Barlow;cursor:pointer;white-space:nowrap}
+.chips2 button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cnt{font-size:14px;color:var(--mut);margin:10px 0}
+.plist{display:flex;flex-direction:column;gap:10px}
+.pr{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.pr .ph{width:76px;height:76px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.pr .ph img{max-width:90%;max-height:90%;object-fit:contain}
+.pr h3{font:700 16.5px/1.25 Barlow;margin:0}
+.pr .sp{font-size:13.5px;color:var(--mut);margin:2px 0 0}
+.pr .ct{font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+.pr .ctl{display:flex;gap:8px;align-items:center}
+.pr select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:15px Barlow;padding:0 8px;max-width:150px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.qty button{width:38px;height:42px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.qty input{width:52px;height:42px;border:0;text-align:center;font:600 16px Barlow;background:transparent;color:var(--ink);-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.add{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--red);color:#fff;font:700 15px Barlow;cursor:pointer;white-space:nowrap}
+.add.ok{background:#1f9d55}
+.inl{font-size:12.5px;font-weight:700;color:#1f9d55;margin-top:3px}
+@media(max-width:720px){.pr{grid-template-columns:64px minmax(0,1fr)}.pr .ph{width:64px;height:64px}.pr .ctl{grid-column:1/-1;flex-wrap:wrap}.pr select{flex:1 1 120px;max-width:none}.pr .add{flex:1 1 100%}}
+.more{display:block;margin:16px auto 0}
+.free{margin-top:20px}
+.free form{display:grid;grid-template-columns:minmax(0,1fr) 90px auto;gap:8px}
+@media(max-width:600px){.free form{grid-template-columns:minmax(0,1fr) 80px}.free form .btn{grid-column:1/-1}}
+.empty{text-align:center;padding:30px;color:var(--mut)}
+
+.side{position:sticky;top:90px}
+.side .card{padding:18px}
+.side h2{font-size:24px;display:flex;justify-content:space-between;align-items:baseline}
+.side h2 span{font:600 14px Barlow;color:var(--mut)}
+.mini{list-style:none;margin:10px 0;padding:0;max-height:48vh;overflow:auto}
+.mini li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mini .t{width:44px;height:44px;border-radius:8px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.mini .t img{max-width:90%;max-height:90%}
+.mini b{display:block;font-weight:600;line-height:1.25}
+.mini span{color:var(--mut);font-size:13px}
+.mini button{border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:18px;padding:6px}
+.side .btn{width:100%;margin-top:6px}
+.side .empty{padding:18px 6px;font-size:14px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.bar b{display:block;font-size:16px}.bar span{font-size:13px;color:var(--mut)}
+.bar[hidden]{display:none}
+@media(min-width:981px){.bar.p2{display:none}}
+
+/* passo 3 */
+.l3{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media(max-width:980px){.l3{grid-template-columns:minmax(0,1fr)}}
+.emp dl{display:grid;grid-template-columns:140px minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px}
+.emp dt{color:var(--mut)}.emp dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:500px){.emp dl{grid-template-columns:104px minmax(0,1fr);font-size:14.5px}}
+.hdr2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.linkb{border:0;background:none;color:var(--navy);font:700 15px Barlow;cursor:pointer;text-decoration:underline;padding:6px}
+:root[data-theme=dark] .linkb{color:#9fb4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .linkb{color:#9fb4ee}}
+.it{width:100%;border-collapse:collapse;font-size:15px;background:none;border-radius:0}
+.it th{background:none!important}.it td{text-align:left}.it td:first-child{font-weight:400}.it tbody tr:nth-child(even){background:none}
+.it td.c4{text-align:right}
+.it th{text-align:left;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:8px 6px;border-bottom:2px solid var(--line)}
+.it td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.it .nm{display:flex;gap:10px;align-items:center}
+.it .nm .t{width:46px;height:46px;flex:none;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.it .nm .t img{max-width:90%;max-height:90%}
+.it .nm small{display:block;color:var(--mut);font-size:12.5px}
+.it select{min-height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:14.5px Barlow;max-width:130px}
+.it .rm{border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;padding:6px}
+@media(max-width:640px){
+ .it thead{display:none}.it,.it tbody,.it tr,.it td{display:block;width:100%}
+ .it tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+ .it td{border:0;padding:0}.it td.c1{grid-column:1/3;grid-row:1}.it td.c4{grid-column:3;grid-row:1}.it td.c2{grid-column:1;grid-row:2}.it td.c3{grid-column:2/4;grid-row:2}
+ .it select{max-width:100%;width:100%}
+}
+.send .btn{width:100%}
+.send .btn+.btn{margin-top:10px}
+.hint{min-height:22px;color:var(--red);font-weight:600;font-size:14.5px;margin:10px 0 0}
+.done{text-align:center;padding:36px 20px}
+.done .ok{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center}
+.done h2{font-size:36px}
+.done .prot{display:inline-block;margin:12px 0;padding:8px 16px;border-radius:8px;background:var(--soft);font:800 22px/1 "Barlow Condensed";letter-spacing:.05em}
+.done .acts{justify-content:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#0f1a33;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:60;transition:.25s;max-width:92vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* impressão: pedido formal de cotação */
+.pr-only{display:none}
+@media print{
+ .hd,.oh,.stepper,footer,.bar,.send,.toast,.no-print,.linkb,.rm{display:none!important}
+ body{background:#fff;color:#000;font-size:12pt}
+ main.oa{padding:0}.pane{display:block!important}.pane:not(#p3){display:none!important}
+ .card{border:0;padding:0}.l3{display:block}
+ .pr-only{display:block}
+ .it select{border:0;appearance:none;-webkit-appearance:none;font:inherit;color:#000;padding:0}
+ .it .nm .t{display:none}
+ .qty{border:0}.qty button{display:none}.qty input{text-align:left;width:auto}
+ .it td,.it th{color:#000}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Área de orçamento para empresas","isPartOf":{"@type":"WebSite","name":"GHL Consumíveis"}}</script>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+ <a class="logo" href="index.html" aria-label="GHL Consumíveis, página inicial"><img src="img/logo-branca.svg" width="66" height="54" alt=""></a>
+ <nav><a href="index.html#catalogo">Catálogo</a><a href="index.html#prensagem">Prensagem</a><a href="index.html#contato">Contato</a></nav>
+ <a class="btn sec" href="index.html" style="background:rgba(255,255,255,.12);color:#fff">Voltar à loja</a>
+</div></header>
+
+<section class="oh"><div class="wrap">
+ <h1>Área de orçamento</h1>
+ <p>Para empresas e profissionais: informe os dados da empresa, escolha produtos, medidas e quantidades, e receba preço e prazo da GHL Consumíveis.</p>
+ <div class="stepper" role="list">
+  <button type="button" data-go="1" role="listitem"><span class="n"><span>1</span></span><span>Dados da empresa<small>Quem está pedindo</small></span></button>
+  <button type="button" data-go="2" role="listitem"><span class="n"><span>2</span></span><span>Produtos<small>Medidas e quantidades</small></span></button>
+  <button type="button" data-go="3" role="listitem"><span class="n"><span>3</span></span><span>Revisar e enviar<small>E-mail ou WhatsApp</small></span></button>
+ </div>
+</div></section>
+
+<main class="oa"><div class="wrap">
+
+<!-- ========== PASSO 1: DADOS DA EMPRESA ========== -->
+<section class="pane" id="p1" aria-labelledby="t1">
+ <form class="card" id="empForm" novalidate>
+  <h2 id="t1">Dados da empresa</h2>
+  <p class="lead">Preencha uma vez: os dados ficam salvos neste aparelho para os próximos orçamentos.</p>
+
+  <p class="sec-t">Empresa</p>
+  <div class="grid2">
+   <div class="f" id="fDoc"><label for="eDoc">CNPJ <em>*</em></label><input id="eDoc" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00" maxlength="18"><span class="msg">Informe um CNPJ válido.</span>
+    <label class="chk" style="margin-top:8px;font-weight:500"><input type="checkbox" id="ePf"> Compro como pessoa física (sem CNPJ)</label></div>
+   <div class="f" id="fIe"><label for="eIe">Inscrição estadual</label><input id="eIe" autocomplete="off" placeholder="Opcional (ou Isento)"><small>Ajuda a emitir a nota fiscal correta.</small></div>
+   <div class="f full" id="fRazao"><label for="eRazao">Razão social ou nome da empresa <em>*</em></label><input id="eRazao" autocomplete="organization" placeholder="Ex.: Metalúrgica Exemplo Ltda."><span class="msg">Informe o nome da empresa.</span></div>
+   <div class="f" id="fSeg"><label for="eSeg">Ramo de atuação</label><select id="eSeg"><option value="">Selecione</option><option>Indústria</option><option>Usina / agroindústria</option><option>Construção e obras</option><option>Manutenção industrial</option><option>Oficina mecânica</option><option>Instalações hidráulicas</option><option>Revenda</option><option>Órgão público</option><option>Outro</option></select></div>
+   <div class="f" id="fCidade"><label for="eCidade">Cidade / UF <em>*</em></label><div style="display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px"><input id="eCidade" autocomplete="address-level2" placeholder="Cidade"><select id="eUf" aria-label="Estado"><option value="">UF</option></select></div><span class="msg">Informe cidade e estado.</span></div>
+  </div>
+
+  <hr class="sep">
+  <p class="sec-t">Responsável pelo pedido</p>
+  <div class="grid2">
+   <div class="f" id="fNome"><label for="eNome">Nome <em>*</em></label><input id="eNome" autocomplete="name" placeholder="Nome e sobrenome"><span class="msg">Informe seu nome.</span></div>
+   <div class="f" id="fCargo"><label for="eCargo">Cargo ou setor</label><input id="eCargo" autocomplete="organization-title" placeholder="Ex.: Compras, Manutenção"></div>
+   <div class="f" id="fEmail"><label for="eEmail">E-mail <em>*</em></label><input id="eEmail" type="email" inputmode="email" autocomplete="email" placeholder="compras@empresa.com.br"><span class="msg">Informe um e-mail válido: a resposta vai para ele.</span></div>
+   <div class="f" id="fTel"><label for="eTel">WhatsApp / telefone <em>*</em></label><input id="eTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999" maxlength="16"><span class="msg">Informe um telefone com DDD.</span></div>
+  </div>
+
+  <hr class="sep">
+  <p class="sec-t">Como prefere receber</p>
+  <div class="seg" id="eEnt">
+   <label><input type="radio" name="ent" value="Retirar na loja" checked> Retirar na loja</label>
+   <label><input type="radio" name="ent" value="Entrega"> Entrega no endereço da empresa</label>
+  </div>
+  <div class="f" id="fEnd" style="margin-top:12px" hidden><label for="eEnd">Endereço de entrega</label><input id="eEnd" autocomplete="street-address" placeholder="Rua, número, bairro e CEP"></div>
+
+  <hr class="sep">
+  <label class="chk"><input type="checkbox" id="eLembrar" checked> Lembrar os dados da empresa neste aparelho</label>
+  <p class="note" style="margin:8px 0 0">Usamos esses dados só para responder ao seu orçamento. Veja a <a href="privacidade.html">política de privacidade</a>.</p>
+  <div class="acts"><button class="btn" type="submit">Continuar para os produtos →</button></div>
+ </form>
+</section>
+
+<!-- ========== PASSO 2: PRODUTOS ========== -->
+<section class="pane" id="p2" hidden aria-labelledby="t2">
+ <div class="l2">
+  <div>
+   <div class="card" style="padding:18px">
+    <h2 id="t2">Escolha os produtos</h2>
+    <p class="lead" style="margin-bottom:12px">Busque pelo nome ou medida, escolha a medida e a quantidade e toque em <b>Adicionar</b>.</p>
+    <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Ex.: cotovelo inox, parafuso M10, disco de corte" aria-label="Buscar produtos" autocomplete="off" enterkeyhint="search"></div>
+    <div class="chips2" id="cats" aria-label="Linhas de produtos"></div>
+   </div>
+   <p class="cnt" id="cnt" aria-live="polite"></p>
+   <div class="plist" id="plist"></div>
+   <button class="btn sec more" id="more" type="button" hidden>Mostrar mais produtos</button>
+   <div class="card free">
+    <p class="sec-t">Não encontrou? Descreva o item</p>
+    <p class="note" style="margin:-6px 0 10px">Serve também para prensagem de mangueira: informe bitola, tramas, comprimento e terminais.</p>
+    <form id="freeF"><input id="freeT" placeholder="Ex.: válvula esfera inox 2&quot; tripartida" aria-label="Descrição do item" maxlength="200" class="f" style="min-height:48px;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;font:16px Barlow;background:var(--card);color:var(--ink)"><input id="freeQ" type="number" min="1" value="1" aria-label="Quantidade" style="min-height:48px;border:1.5px solid var(--line);border-radius:9px;padding:10px;font:16px Barlow;background:var(--card);color:var(--ink)"><button class="btn sec" type="submit">Incluir</button></form>
+   </div>
+  </div>
+  <aside class="side" aria-label="Sua lista">
+   <div class="card">
+    <h2>Sua lista <span id="sCount"></span></h2>
+    <ul class="mini" id="mini"></ul>
+    <button class="btn" type="button" data-go="3" id="toRev">Revisar orçamento →</button>
+    <button class="linkb no-print" type="button" data-go="1" style="width:100%;margin-top:6px">Editar dados da empresa</button>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- ========== PASSO 3: REVISAR E ENVIAR ========== -->
+<section class="pane" id="p3" hidden aria-labelledby="t3">
+ <div class="pr-only"><h2 style="font-size:26px">GHL Consumíveis · Pedido de cotação</h2><p id="prDate"></p></div>
+ <div id="revBody">
+ <div class="l3">
+  <div>
+   <div class="card emp">
+    <div class="hdr2"><h2 id="t3" style="font-size:26px">Empresa</h2><button class="linkb" type="button" data-go="1">Editar</button></div>
+    <dl id="empSum"></dl>
+   </div>
+   <div class="card" style="margin-top:16px">
+    <div class="hdr2"><h2 style="font-size:26px">Itens <span id="rCount" style="font:600 15px Barlow;color:var(--mut)"></span></h2><button class="linkb" type="button" data-go="2">+ Adicionar produtos</button></div>
+    <table class="it"><thead><tr><th>Produto</th><th>Medida</th><th>Qtd.</th><th><span class="no-print">Remover</span></th></tr></thead><tbody id="rItems"></tbody></table>
+    <div class="empty" id="rEmpty" hidden>Nenhum item ainda. <button class="linkb" type="button" data-go="2">Escolher produtos</button></div>
+   </div>
+  </div>
+  <div class="card send">
+   <p class="sec-t">Detalhes do pedido</p>
+   <div class="f"><label for="oPrazo">Para quando precisa?</label><select id="oPrazo"><option>Sem urgência</option><option>Urgente (hoje)</option><option>Em até 3 dias</option><option>Em até 7 dias</option><option>Em até 15 dias</option></select></div>
+   <div class="f" style="margin-top:12px"><label for="oRef">Nº do pedido interno ou referência</label><input id="oRef" placeholder="Opcional (ex.: OC 4521)"></div>
+   <div class="f" style="margin-top:12px"><label for="oObs">Observações</label><textarea id="oObs" placeholder="Marca preferida, norma, aplicação, condições de pagamento…"></textarea></div>
+   <hr class="sep">
+   <button class="btn" type="button" id="sendMail">Enviar orçamento por e-mail</button>
+   <a class="btn wa" id="sendWa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+   <button class="btn sec" type="button" id="printBtn">Imprimir ou salvar em PDF</button>
+   <p class="hint" id="hint" role="alert"></p>
+   <p class="note">A loja confirma preço, prazo e disponibilidade na resposta. Nenhum valor é cobrado por aqui.</p>
+  </div>
+ </div>
+ </div>
+ <div id="doneBox" hidden></div>
+</section>
+
+</div></main>
+
+<div class="bar" id="bar" hidden><div class="wrap"><div><b id="barT">0 itens</b><span id="barS">na sua lista</span></div><button class="btn" type="button" data-go="3" id="barBtn">Revisar →</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<form name="orcamento-empresa" method="POST" data-netlify="true" netlify-honeypot="bot" hidden><input name="form-name" value="orcamento-empresa"><input name="bot"><input name="protocolo"><input name="cnpj"><input name="ie"><input name="empresa"><input name="ramo"><input name="cidade"><input name="nome"><input name="cargo"><input name="email"><input name="telefone"><input name="recebimento"><input name="endereco"><input name="prazo"><input name="referencia"><textarea name="itens"></textarea><textarea name="observacoes"></textarea></form>
+
+<footer><div class="wrap">
+ <div><div class="fl"><img src="img/logo-branca.svg" width="112" height="92" alt="GHL Consumíveis"></div><p>Soluções em tubos, conexões e fixação para sua obra e indústria. Qualidade em cada fixação.</p><p><a href="catalogo-ghl.pdf" download><strong>Baixar catálogo em PDF</strong></a></p></div>
+ <div><b>Linhas de produtos</b><a href="tubos-conexoes-inox-304.html">Inox 304</a><a href="tubos-conexoes-galvanizadas.html">Galvanizados</a><a href="tubos-conexoes-pvc-agua.html">PVC marrom (água)</a><a href="tubos-conexoes-pvc-esgoto.html">PVC branco (esgoto)</a><a href="conexoes-pneumaticas.html">Pneumática</a><a href="parafusos-porcas-arruelas.html">Parafusos, porcas e arruelas</a><a href="consumiveis-de-solda.html">Consumíveis de solda</a><a href="discos-abrasivos.html">Discos abrasivos</a></div>
+ <div><b>Atendimento</b><a href="index.html#catalogo">Catálogo completo</a><a href="orcamento.html">Área de orçamento</a><a href="index.html#prensagem">Prensagem de mangueiras</a><a href="index.html#chaves">Cópias de chaves</a><a href="index.html#contato">Contato</a><a href="https://wa.me/5516993768988" target="_blank" rel="noopener">WhatsApp (16) 99376-8988</a><a href="mailto:ghlconsumiveis@outlook.com">ghlconsumiveis@outlook.com</a><a href="privacidade.html">Política de privacidade</a></div>
+ <p class="base">© 2026 GHL Consumíveis. Imagens ilustrativas. Preços e disponibilidade sob consulta.</p>
+</div></footer>
+
+<script src="dados/produtos.js"></script>
+<script>
+/* ===== Contato da loja (o mesmo do index.html) ===== */
+const LOJA = { whatsapp: "5516993768988", email: "ghlconsumiveis@outlook.com" };
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const slug = t => norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const isIn = z => /"/.test(z);
+const plural = (n,a,b) => `${n} ${n===1?a:b}`;
+
+/* ===== Produtos (lidos de dados/produtos.js, mesma regra do site) ===== */
+const CATS = (window.GHL_LINHAS||[]).map(l => ({id:l.id, name:l.nome}));
+const P = []; const used = {};
+(window.GHL_PRODUTOS||[]).forEach(r => {
+ if(!r || !r.nome || !CATS.some(c=>c.id===r.linha)) return;
+ let id = slug(r.nome)||'item'; if(used[id]) id += '-' + (++used[id]); else used[id]=1;
+ P.push({id, cat:r.linha, grp:r.grupo||'Outros', name:r.nome, spec:r.descricao||'', sizes:(r.medidas&&r.medidas.length)?r.medidas.map(String):['Única'], img:r.foto||''});
+});
+P.forEach(p => p.k = norm([p.name,p.spec,p.grp,(CATS.find(c=>c.id===p.cat)||{}).name,p.sizes.join(' ')].join(' ')));
+const szOpts = (p, sel) => { const m=p.sizes.filter(z=>!isIn(z)), i=p.sizes.filter(isIn), o=z=>`<option${z===sel?' selected':''}>${esc(z)}</option>`; return (m.length && i.length) ? `<optgroup label="Métrica (mm)">${m.map(o).join('')}</optgroup><optgroup label="Polegada">${i.map(o).join('')}</optgroup>` : p.sizes.map(o).join(''); };
+
+/* ===== Armazenamento (o carrinho é o mesmo do site) ===== */
+const store = { get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }, del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
+let cart = store.get('ghl-cart',[]).filter(i => i && (i.c || P.some(p=>p.id===i.id)));
+let emp = store.get('ghl-empresa', null) || store.get('ghl-empresa-sessao', null);
+const saveCart = () => store.set('ghl-cart', cart);
+const prodOf = i => i.c ? null : P.find(x=>x.id===i.id);
+const itemName = i => i.c ? i.c : prodOf(i).name;
+const thumbHtml = i => { const p=prodOf(i); if(p&&p.img) return `<img src="${p.img}" alt="">`; return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9aa3b2" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>'; };
+const merge = () => { const m=[]; cart.forEach(i=>{ const f=!i.c&&m.find(x=>!x.c&&x.id===i.id&&x.s===i.s); f? f.q+=i.q : m.push(i); }); cart=m; };
+const toast = t => { const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2400); };
+
+/* ===== Passo 1: dados da empresa ===== */
+const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+$('#eUf').insertAdjacentHTML('beforeend', UFS.map(u=>`<option>${u}</option>`).join(''));
+const dig = s => s.replace(/\D/g,'');
+const maskDoc = v => { const d=dig(v).slice(0,14); if(d.length<=11 && $('#ePf').checked) return d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+ return d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2'); };
+const maskTel = v => { const d=dig(v).slice(0,11); if(d.length<=10) return d.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{4})(\d)/,'$1-$2'); return d.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2'); };
+const cnpjOk = v => { const c=dig(v); if(c.length!==14 || /^(\d)\1+$/.test(c)) return false;
+ const calc = n => { let s=0, p=n-7; for(let i=0;i<n;i++){ s+=c[i]*p--; if(p<2) p=9; } const r=s%11; return r<2?0:11-r; };
+ return calc(12)==c[12] && calc(13)==c[13]; };
+const cpfOk = v => { const c=dig(v); if(c.length!==11 || /^(\d)\1+$/.test(c)) return false;
+ const calc = n => { let s=0; for(let i=0;i<n;i++) s+=c[i]*(n+1-i); const r=(s*10)%11; return r===10?0:r; };
+ return calc(9)==c[9] && calc(10)==c[10]; };
+$('#eDoc').addEventListener('input', e => { e.target.value = maskDoc(e.target.value); $('#fDoc').classList.remove('err'); });
+$('#eTel').addEventListener('input', e => { e.target.value = maskTel(e.target.value); $('#fTel').classList.remove('err'); });
+$('#ePf').addEventListener('change', () => { const pf=$('#ePf').checked;
+ $('#fDoc label[for=eDoc]').innerHTML = pf ? 'CPF <span style="font-weight:500;color:var(--mut)">(opcional)</span>' : 'CNPJ <em>*</em>';
+ $('#eDoc').placeholder = pf ? '000.000.000-00' : '00.000.000/0000-00';
+ $('#fRazao label').innerHTML = pf ? 'Nome completo ou nome do negócio <em>*</em>' : 'Razão social ou nome da empresa <em>*</em>';
+ $('#eDoc').value = maskDoc($('#eDoc').value); $('#fDoc').classList.remove('err'); });
+$$('#eEnt input').forEach(r => r.addEventListener('change', () => { $('#fEnd').hidden = $('#eEnt input:checked').value !== 'Entrega'; }));
+$$('#empForm input, #empForm select').forEach(el => el.addEventListener('input', () => el.closest('.f')?.classList.remove('err')));
+
+const readEmp = () => ({
+ pf: $('#ePf').checked, doc: $('#eDoc').value.trim(), ie: $('#eIe').value.trim(), razao: $('#eRazao').value.trim(), seg: $('#eSeg').value,
+ cidade: $('#eCidade').value.trim(), uf: $('#eUf').value, nome: $('#eNome').value.trim(), cargo: $('#eCargo').value.trim(),
+ email: $('#eEmail').value.trim(), tel: $('#eTel').value.trim(), ent: $('#eEnt input:checked').value, end: $('#eEnd').value.trim(), lembrar: $('#eLembrar').checked
+});
+const fillEmp = e => { if(!e) return;
+ $('#ePf').checked=!!e.pf; $('#ePf').dispatchEvent(new Event('change'));
+ $('#eDoc').value=e.doc||''; $('#eIe').value=e.ie||''; $('#eRazao').value=e.razao||''; $('#eSeg').value=e.seg||''; $('#eCidade').value=e.cidade||''; $('#eUf').value=e.uf||'';
+ $('#eNome').value=e.nome||''; $('#eCargo').value=e.cargo||''; $('#eEmail').value=e.email||''; $('#eTel').value=e.tel||'';
+ $$('#eEnt input').forEach(r=>r.checked = r.value===(e.ent||'Retirar na loja')); $('#eEnd').value=e.end||''; $('#fEnd').hidden = e.ent!=='Entrega';
+ $('#eLembrar').checked = e.lembrar!==false; };
+const empErrors = e => { const bad=[];
+ if(!e) return ['x'];
+ if(e.pf){ if(e.doc && !cpfOk(e.doc)) bad.push('fDoc'); } else if(!cnpjOk(e.doc)) bad.push('fDoc');
+ if(!e.razao) bad.push('fRazao'); if(!e.cidade || !e.uf) bad.push('fCidade');
+ if(!e.nome) bad.push('fNome'); if(!/^\S+@\S+\.\S+$/.test(e.email)) bad.push('fEmail'); if(dig(e.tel).length<10) bad.push('fTel');
+ return bad; };
+const empValid = () => empErrors(emp).length===0;
+$('#empForm').addEventListener('submit', ev => { ev.preventDefault();
+ const e = readEmp(), bad = empErrors(e);
+ $('#fDoc .msg').textContent = e.pf ? 'Confira o CPF: os números não conferem.' : (dig(e.doc).length ? 'Confira o CNPJ: os números não conferem.' : 'Informe o CNPJ da empresa.');
+ $$('#empForm .f').forEach(f=>f.classList.toggle('err', bad.includes(f.id)));
+ if(bad.length){ const f=$('#'+bad[0]+' input'); f && f.focus(); f && f.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+ emp = e;
+ if(e.lembrar){ store.set('ghl-empresa', e); store.del('ghl-empresa-sessao'); } else { store.del('ghl-empresa'); store.set('ghl-empresa-sessao', e); }
+ go(cart.length ? 3 : 2);
+});
+
+/* ===== Passo 2: produtos ===== */
+let cat = 'all', q = '', shown = 24;
+$('#cats').innerHTML = `<button type="button" data-c="all" aria-pressed="true">Todas</button>` + CATS.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('');
+$('#cats').addEventListener('click', e => { const b=e.target.closest('[data-c]'); if(!b) return; cat=b.dataset.c; shown=24; $$('#cats button').forEach(x=>x.setAttribute('aria-pressed', x===b)); renderList(); });
+let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt=setTimeout(()=>{ q=norm(e.target.value.trim()); shown=24; renderList(); },120); });
+$('#q').addEventListener('keydown', e => { if(e.key==='Enter'){ e.preventDefault(); e.target.blur(); } });
+const results = () => { const words=q.split(/\s+/).filter(Boolean); return P.filter(p => (cat==='all'||p.cat===cat) && words.every(w=>p.k.includes(w))); };
+const inCart = id => cart.filter(i=>!i.c && i.id===id).reduce((a,i)=>a+i.q,0);
+const row = p => { const c=CATS.find(x=>x.id===p.cat), n=inCart(p.id);
+ return `<article class="pr" data-id="${p.id}"><div class="ph">${p.img?`<img src="${p.img}" alt="" loading="lazy">`:''}</div>
+ <div><span class="ct">${esc(c.name)}</span><h3>${esc(p.name)}</h3><p class="sp">${esc(p.spec)}</p>${n?`<p class="inl">✓ ${n} na lista</p>`:''}</div>
+ <div class="ctl">${p.sizes.length>1?`<select aria-label="Medida de ${esc(p.name)}">${szOpts(p,p.sizes[0])}</select>`:`<select aria-label="Medida" disabled><option>${esc(p.sizes[0])}</option></select>`}
+ <div class="qty"><button type="button" data-d="-1" aria-label="Diminuir">−</button><input type="number" min="1" value="1" aria-label="Quantidade"><button type="button" data-d="1" aria-label="Aumentar">+</button></div>
+ <button class="add" type="button">Adicionar</button></div></article>`; };
+const renderList = () => { const r=results();
+ $('#cnt').textContent = r.length ? `${plural(r.length,'produto encontrado','produtos encontrados')}${cat!=='all'?' em '+CATS.find(c=>c.id===cat).name:''}` : '';
+ $('#plist').innerHTML = r.length ? r.slice(0,shown).map(row).join('') : `<div class="card empty"><b>Nada encontrado para essa busca.</b><br>Tente outra palavra ou descreva o item no campo abaixo.</div>`;
+ $('#more').hidden = r.length <= shown; };
+$('#more').addEventListener('click', () => { shown += 24; renderList(); });
+$('#plist').addEventListener('click', e => {
+ const art = e.target.closest('.pr'); if(!art) return;
+ const d = e.target.closest('[data-d]'), inp = art.querySelector('.qty input');
+ if(d){ inp.value = Math.max(1,(parseInt(inp.value)||1) + +d.dataset.d); return; }
+ const b = e.target.closest('.add'); if(!b) return;
+ const p = P.find(x=>x.id===art.dataset.id), s = art.querySelector('select').value, qn = Math.max(1, parseInt(inp.value)||1);
+ cart.push({id:p.id, s, q:qn}); merge(); saveCart(); renderCartViews();
+ b.classList.add('ok'); b.textContent='✓ Adicionado'; setTimeout(()=>{ b.classList.remove('ok'); b.textContent='Adicionar'; },1300);
+ inp.value = 1; const n=inCart(p.id); let tag=art.querySelector('.inl'); if(!tag){ art.children[1].insertAdjacentHTML('beforeend','<p class="inl"></p>'); tag=art.querySelector('.inl'); } tag.textContent=`✓ ${n} na lista`;
+ toast(`${qn}× ${p.name} (${s}) adicionado`);
+});
+$('#freeF').addEventListener('submit', e => { e.preventDefault(); const t=$('#freeT').value.trim(); if(!t) return $('#freeT').focus();
+ cart.push({c:t.slice(0,200), s:'', q:Math.max(1,parseInt($('#freeQ').value)||1)}); saveCart(); renderCartViews(); $('#freeT').value=''; $('#freeQ').value=1; toast('Item incluído na lista'); });
+
+/* ===== Listas (lateral, barra e revisão) ===== */
+const renderCartViews = () => {
+ const n = cart.reduce((a,i)=>a+i.q,0);
+ $('#sCount').textContent = cart.length ? plural(cart.length,'item','itens') : '';
+ $('#mini').innerHTML = cart.length ? cart.map((i,k)=>`<li><span class="t">${thumbHtml(i)}</span><div><b>${esc(itemName(i))}</b><span>${i.q}× ${i.s?esc(i.s):(i.c?'descrito por você':'')}</span></div><button type="button" data-rm="${k}" aria-label="Remover ${esc(itemName(i))}">×</button></li>`).join('') : '<li class="empty" style="display:block;border:0">Sua lista está vazia.<br>Adicione produtos ao lado.</li>';
+ $('#toRev').disabled = !cart.length;
+ $('#barT').textContent = cart.length ? `${plural(cart.length,'item','itens')} · ${n} un.` : 'Lista vazia';
+ $('#barBtn').disabled = !cart.length;
+ // revisão
+ $('#rCount').textContent = cart.length ? `(${plural(cart.length,'item','itens')})` : '';
+ $('#rEmpty').hidden = !!cart.length;
+ $('#rItems').innerHTML = cart.map((i,k)=>{ const p=prodOf(i), c=p&&CATS.find(x=>x.id===p.cat);
+  const med = p ? (p.sizes.length>1 ? `<select data-sz="${k}" aria-label="Medida">${szOpts(p,i.s)}</select>` : esc(i.s)) : '—';
+  return `<tr><td class="c1"><div class="nm"><span class="t">${thumbHtml(i)}</span><div><b>${esc(itemName(i))}</b><small>${p?esc(c.name+' · '+p.grp):'Item fora do catálogo'}</small></div></div></td><td class="c2">${med}</td><td class="c3"><div class="qty" style="width:max-content"><button type="button" data-dq="${k}" data-v="-1" aria-label="Diminuir">−</button><input type="number" min="1" value="${i.q}" data-q="${k}" aria-label="Quantidade"><button type="button" data-dq="${k}" data-v="1" aria-label="Aumentar">+</button></div></td><td class="c4"><button class="rm" type="button" data-rm="${k}" aria-label="Remover ${esc(itemName(i))}">🗑</button></td></tr>`; }).join('');
+ $('#sendMail').disabled = !cart.length; $('#sendWa').toggleAttribute('aria-disabled', !cart.length);
+ $('#sendWa').href = cart.length ? waUrl() : '#';
+ stepperState();
+};
+const rmItem = k => { const [r]=cart.splice(+k,1); saveCart(); renderCartViews(); if(cur===2) renderList(); toast(`${itemName(r)} removido`); };
+$('#mini').addEventListener('click', e => { const b=e.target.closest('[data-rm]'); if(b) rmItem(b.dataset.rm); });
+$('#rItems').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return;
+ if(b.dataset.rm!=null) return rmItem(b.dataset.rm);
+ if(b.dataset.dq!=null){ const i=cart[b.dataset.dq]; i.q=Math.max(1,i.q + +b.dataset.v); saveCart(); renderCartViews(); } });
+$('#rItems').addEventListener('change', e => { const t=e.target;
+ if(t.dataset.q!=null){ cart[t.dataset.q].q=Math.max(1,parseInt(t.value)||1); }
+ if(t.dataset.sz!=null){ cart[t.dataset.sz].s=t.value; merge(); }
+ saveCart(); renderCartViews(); });
+['#oPrazo','#oRef','#oObs'].forEach(s=>$(s).addEventListener('input',()=>{ $('#hint').textContent=''; $('#sendWa').href = cart.length ? waUrl() : '#'; }));
+
+/* ===== Texto do pedido ===== */
+const empLines = () => { const e=emp||{}; return [
+ [e.pf?'CPF':'CNPJ', e.doc], ['Inscrição estadual', e.ie], [e.pf?'Nome':'Empresa', e.razao], ['Ramo', e.seg], ['Cidade', e.cidade && (e.cidade+(e.uf?'/'+e.uf:''))],
+ ['Responsável', e.nome + (e.cargo?' ('+e.cargo+')':'')], ['E-mail', e.email], ['Telefone', e.tel], ['Recebimento', e.ent + (e.ent==='Entrega'&&e.end?' — '+e.end:'')]
+].filter(x=>x[1]); };
+const itemLines = () => cart.map((i,k)=>`${k+1}. ${i.q}× ${itemName(i)}${i.s?' — '+i.s:''}${i.c?' (fora do catálogo)':''}`).join('\n');
+const orderText = prot => `Olá, GHL Consumíveis! Pedido de orçamento${prot?' '+prot:''}:\n\n*Empresa*\n${empLines().map(([a,b])=>`${a}: ${b}`).join('\n')}\n\n*Itens*\n${itemLines()}\n\nPrazo: ${$('#oPrazo').value}` + ($('#oRef').value.trim()?`\nReferência: ${$('#oRef').value.trim()}`:'') + ($('#oObs').value.trim()?`\nObservações: ${$('#oObs').value.trim()}`:'');
+const waUrl = () => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(orderText())}`;
+const newProt = () => { const d=new Date(); return 'GHL-'+[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('')+'-'+String(Math.floor(Math.random()*9000)+1000); };
+
+const renderEmp = () => { $('#empSum').innerHTML = empLines().map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join(''); };
+
+/* ===== Envio ===== */
+const finish = (prot, via, wa) => {
+ const e=emp, n=cart.length;
+ cart=[]; saveCart(); renderCartViews();
+ $('#revBody').hidden = true;
+ $('#doneBox').hidden = false;
+ $('#doneBox').innerHTML = `<div class="card done"><div class="ok"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>${wa?'Pedido pronto no WhatsApp':'Orçamento enviado!'}</h2><p>${wa?'Abrimos o WhatsApp com a lista de '+plural(n,'item','itens')+'. <b>Toque em enviar na conversa</b> para concluir. ':plural(n,'item','itens')+' '+via+'. '}A GHL Consumíveis vai responder para <b>${esc(e.email)}</b>${e.tel?' ou pelo telefone <b>'+esc(e.tel)+'</b>':''}.</p><span class="prot">${esc(prot)}</span><p class="note">Guarde o número do protocolo para falar com a loja.</p><div class="acts"><button class="btn" type="button" id="newOrc">Fazer outro orçamento</button><a class="btn sec" href="index.html">Voltar à loja</a></div></div>`;
+ $('#newOrc').addEventListener('click', () => { $('#doneBox').hidden=true; $('#revBody').hidden=false; $('#oRef').value=''; $('#oObs').value=''; go(2); });
+ window.scrollTo({top:0,behavior:'smooth'});
+};
+const mailFallback = prot => {
+ const subj = `Pedido de orçamento ${prot} — ${emp.razao}`;
+ const a=document.createElement('a'); a.href=`mailto:${LOJA.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(orderText(prot).replace(/\*/g,''))}`;
+ document.body.appendChild(a); a.click(); a.remove();
+ $('#hint').style.color='var(--ink)';
+ $('#hint').innerHTML = `Abrimos seu aplicativo de e-mail com o pedido pronto para <b>${LOJA.email}</b>. Confira e toque em Enviar. <button class="linkb" type="button" id="sentOk">Já enviei</button>`;
+ $('#sentOk').addEventListener('click', () => finish(prot, 'enviados por e-mail'));
+};
+$('#sendMail').addEventListener('click', async () => {
+ if(!cart.length) return;
+ if(!empValid()) return go(1);
+ const prot=newProt(), btn=$('#sendMail'); btn.disabled=true; btn.textContent='Enviando…'; $('#hint').textContent='';
+ const e=emp, body=new URLSearchParams({'form-name':'orcamento-empresa', protocolo:prot, cnpj:e.doc, ie:e.ie, empresa:e.razao, ramo:e.seg, cidade:e.cidade+'/'+e.uf, nome:e.nome, cargo:e.cargo, email:e.email, telefone:e.tel, recebimento:e.ent, endereco:e.end, prazo:$('#oPrazo').value, referencia:$('#oRef').value.trim(), itens:itemLines(), observacoes:$('#oObs').value.trim()});
+ let ok=false;
+ try { const r=await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:body.toString()}); ok = r.ok && /netlify/i.test(r.headers.get('server')||''); } catch(err) { ok=false; }
+ btn.disabled=false; btn.textContent='Enviar orçamento por e-mail';
+ ok ? finish(prot, 'enviados por e-mail') : mailFallback(prot);
+});
+$('#sendWa').addEventListener('click', e => { if(!cart.length){ e.preventDefault(); return; } if(!empValid()){ e.preventDefault(); return go(1); }
+ const prot=newProt(); e.currentTarget.href = `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(orderText(prot))}`;
+ setTimeout(()=>finish(prot,'',true), 600); });
+$('#printBtn').addEventListener('click', () => { if(!cart.length) return toast('Adicione produtos primeiro'); $('#prDate').textContent = 'Emitido em ' + new Date().toLocaleString('pt-BR') + ' · Prazo: ' + $('#oPrazo').value + ($('#oRef').value.trim()?' · Ref.: '+$('#oRef').value.trim():'') + ($('#oObs').value.trim()?' · Obs.: '+$('#oObs').value.trim():''); window.print(); });
+
+/* ===== Navegação entre passos (o botão voltar do celular volta um passo) ===== */
+let cur = 0;
+const HASH = {1:'#dados', 2:'#produtos', 3:'#revisao'};
+const allowed = n => n===1 || (empValid() && (n===2 || cart.length>0));
+const stepperState = () => $$('.stepper button').forEach(b => { const n=+b.dataset.go; b.disabled = !allowed(n); b.classList.toggle('done', n<cur && allowed(n)); b.toggleAttribute('aria-current', false); if(n===cur) b.setAttribute('aria-current','step'); });
+const show = n => {
+ if(!allowed(n)) n = empValid() ? 2 : 1;
+ cur = n; $$('.pane').forEach(p => p.hidden = p.id !== 'p'+n);
+ $('#bar').hidden = n!==2; $('#bar').classList.toggle('p2', n===2);
+ if(n===1) fillEmp(emp || store.get('ghl-empresa',null));
+ if(n===2) renderList();
+ if(n===3){ renderEmp(); $('#doneBox').hidden=true; $('#revBody').hidden=false; }
+ renderCartViews();
+ document.title = ['','Dados da empresa','Produtos','Revisar e enviar'][n] + ' | Área de orçamento GHL';
+ return n;
+};
+const go = n => { const r=show(n); if(location.hash!==HASH[r]) history.pushState({s:r},'',HASH[r]); window.scrollTo({top: document.querySelector('.oh').offsetHeight - 70, behavior:'smooth'}); if(r===2 && matchMedia('(min-width:981px)').matches) setTimeout(()=>$('#q').focus({preventScroll:true}),350); };
+document.addEventListener('click', e => { const b=e.target.closest('[data-go]'); if(b && !b.disabled){ e.preventDefault(); go(+b.dataset.go); } });
+addEventListener('popstate', () => { if(!emp) emp=store.get('ghl-empresa',null); } );
+addEventListener('popstate', () => show(+Object.keys(HASH).find(k=>HASH[k]===location.hash) || (empValid()?2:1)));
+addEventListener('storage', e => { if(e.key==='ghl-cart'){ cart=store.get('ghl-cart',[]); renderCartViews(); if(cur===2) renderList(); } });
+
+/* início: vindo do catálogo com itens e empresa já salva → direto para a revisão */
+{ const h = +Object.keys(HASH).find(k=>HASH[k]===location.hash);
+  const start = h || (empValid() ? (cart.length ? 3 : 2) : 1);
+  const r = show(start); history.replaceState({s:r},'',HASH[r]); }
+</script>
+</body>
+</html>

@@ -46,7 +46,7 @@ section{padding:64px 0}
 header{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 0 var(--red)}
 .hrow{display:flex;align-items:center;gap:22px;min-height:76px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.logo svg{width:46px;height:46px;flex:none}.logo .wm{display:flex;flex-direction:column}.logo .wm b{font:800 38px/.8 "Barlow Condensed";color:#fff;letter-spacing:-.01em}.logo .wm i{font-style:normal;display:flex;align-items:center;gap:6px;font:600 10px/1 Barlow;letter-spacing:.33em;color:#fff;margin-top:6px}.logo .wm em{width:12px;height:3px;background:var(--red)}
+.logo img{height:56px;width:auto;display:block}
 .hsearch{flex:1;display:flex;align-items:center;background:#fff;border-radius:10px;overflow:hidden;max-width:720px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .hsearch input{flex:1;border:0;outline:0;background:transparent;color:#0f1a33;min-height:50px;padding:0 16px;font-size:16px}
 .hsearch input::placeholder{color:#7a849c}
@@ -72,10 +72,11 @@ nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(-
 nav.main.open{display:flex}
 nav.main a{padding:12px;border-radius:6px;text-decoration:none;font-weight:600;color:#dfe6f7}
 nav.main a:hover{background:rgba(255,255,255,.1)}
+nav.main a.navhl{background:var(--red);color:#fff}nav.main a.navhl:hover{background:#b80d13}
 @media(max-width:1100px){.hlink{display:none}}
 @media(max-width:900px){
  .hrow{flex-wrap:wrap;gap:10px 10px;min-height:0;padding-block:10px}
- .logo .wm b{font-size:32px}.logo svg{width:40px;height:40px}
+ .logo img{height:50px}
  .hsearch{order:3;flex:1 0 100%;max-width:none}.hsearch input{min-height:46px}.hsearch button{min-height:46px;width:52px}
  .menubtn{display:block}.cartbtn{min-height:48px;padding:0 14px}.cartbtn span{display:none}
  .catbar .wrap{min-height:42px}.catbar .desk{display:none}
@@ -85,18 +86,17 @@ nav.main a:hover{background:rgba(255,255,255,.1)}
 <header id="hdr">
  <div class="wrap hrow">
   <a class="logo" href="#inicio" aria-label="GHL Consumíveis, início">
-   <svg viewBox="0 0 100 100" width="46" height="46" aria-hidden="true"><polygon points="50,5 88.97,27.5 88.97,72.5 50,95 11.03,72.5 11.03,27.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/><path d="M69.66,36.23 A24,24 0 1 0 73.91,52.09" fill="none" stroke="#0C2461" stroke-width="11"/><rect x="51" y="46.5" width="24.5" height="10.5" fill="#E1141B"/></svg>
-   <span class="wm"><b>GHL</b><i><em></em>CONSUMÍVEIS</i></span>
+   <img src="img/logo-branca.svg" width="68" height="56" alt="">
   </a>
   <form class="hsearch" id="heroSearch" role="search"><input id="heroQ" type="search" placeholder="O que você procura? Ex.: cotovelo inox 2&quot;, parafuso M10" aria-label="Buscar produtos" enterkeyhint="search" autocomplete="off"><button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>
   <div class="hacts">
-   <a class="hlink" href="#como-funciona"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><span>Como funciona<small>Passo a passo</small></span></a>
+   <a class="hlink" href="orcamento.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Área de orçamento<small>Para empresas</small></span></a>
    <a class="hlink" href="#contato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/></svg><span>Atendimento<small>Fale com a loja</small></span></a>
    <button class="menubtn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
    <button class="cartbtn" id="cartOpen" aria-label="Abrir orçamento"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 4h2.5l2.2 10.5h10.8L21 7H7"/><circle cx="9.5" cy="19" r="1.6"/><circle cx="17.5" cy="19" r="1.6"/></svg><span>Orçamento</span><i id="cartCount">0</i></button>
   </div>
   <nav class="main" id="nav">
-   <a href="#categorias">Categorias</a><a href="#catalogo">Catálogo</a><a href="#como-funciona">Como funciona</a><a href="#prensagem">Prensagem de mangueiras</a><a href="#tabelas">Tabelas técnicas</a><a href="#duvidas">Dúvidas frequentes</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+   <a href="orcamento.html" class="navhl">Área de orçamento</a><a href="#categorias">Categorias</a><a href="#catalogo">Catálogo</a><a href="#como-funciona">Como funciona</a><a href="#prensagem">Prensagem de mangueiras</a><a href="#tabelas">Tabelas técnicas</a><a href="#duvidas">Dúvidas frequentes</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
   </nav>
  </div>
  <div class="catbar"><div class="wrap" id="catbar"></div></div>
@@ -217,13 +217,13 @@ nav.main a:hover{background:rgba(255,255,255,.1)}
 </style>
 <section id="como-funciona">
  <div class="wrap">
-  <div class="sec-head"><div><h2>Como funciona o orçamento</h2><p>Sem cadastro e sem compromisso. Você monta a lista e a loja responde com preço e disponibilidade.</p></div></div>
+  <div class="sec-head"><div><h2>Como funciona o orçamento</h2><p>Na área de orçamento sua empresa informa os dados uma vez, escolhe os produtos e envia. Sem senha e sem compromisso.</p></div></div>
   <div class="steps3">
-   <div class="st3"><span class="n">1</span><b>Escolha os produtos</b><p>Busque pelo nome ou navegue pelas linhas. Toque no produto, escolha a medida e a quantidade.</p></div>
-   <div class="st3"><span class="n">2</span><b>Monte o orçamento</b><p>Tudo vai para o carrinho de orçamento. Não achou uma peça? Descreva com suas palavras que a gente inclui.</p></div>
-   <div class="st3"><span class="n">3</span><b>Receba a resposta</b><p>Informe seu nome e e-mail e envie por e-mail ou WhatsApp. A GHL responde com preço, prazo e frete.</p></div>
+   <div class="st3"><span class="n">1</span><b>Dados da empresa</b><p>CNPJ, razão social, responsável e contato. Os dados ficam salvos no aparelho para os próximos pedidos.</p></div>
+   <div class="st3"><span class="n">2</span><b>Escolha os produtos</b><p>Busque pelo nome ou medida, escolha a bitola e a quantidade. Não achou uma peça? Descreva com suas palavras.</p></div>
+   <div class="st3"><span class="n">3</span><b>Revise e envie</b><p>Confira a lista, informe o prazo e envie por e-mail ou WhatsApp. A GHL responde com preço, prazo e frete.</p></div>
   </div>
-  <div class="howcta"><a class="btn" href="#catalogo">Começar pelo catálogo</a><a class="btn ghost" href="#duvidas">Ver dúvidas frequentes</a></div>
+  <div class="howcta"><a class="btn" href="orcamento.html">Abrir a área de orçamento</a><a class="btn ghost" href="#catalogo">Ver o catálogo</a><a class="btn ghost" href="#duvidas">Ver dúvidas frequentes</a></div>
  </div>
 </section>
 
@@ -510,12 +510,12 @@ textarea{min-height:110px;resize:vertical}
  <div class="wrap">
   <div class="sec-head"><div><h2>Dúvidas frequentes</h2><p>Respostas rápidas para quem está pedindo orçamento pela primeira vez.</p></div></div>
   <div class="faq">
-   <details open><summary>Como faço um pedido de orçamento?</summary><ol><li>Busque o produto no topo do site ou toque numa linha de produto.</li><li>Abra o produto, escolha a medida e a quantidade e toque em <b>Adicionar ao orçamento</b>.</li><li>Toque no botão vermelho <b>Orçamento</b>, confira a lista e toque em <b>Continuar</b>.</li><li>Informe nome e e-mail e envie por e-mail ou WhatsApp.</li></ol></details>
+   <details open><summary>Como faço um pedido de orçamento?</summary><ol><li>Busque o produto no topo do site ou toque numa linha de produto.</li><li>Abra o produto, escolha a medida e a quantidade e toque em <b>Adicionar ao orçamento</b>.</li><li>Toque no botão vermelho <b>Orçamento</b> e em <b>Finalizar na área de orçamento</b>.</li><li>Informe os dados da empresa, revise a lista e envie por e-mail ou WhatsApp.</li></ol><p>Se preferir, entre direto na <a href="orcamento.html">área de orçamento</a> e faça tudo por lá.</p></details>
    <details><summary>Por que o site não mostra preços?</summary><p>O preço depende da medida, da quantidade e do local de entrega. Por isso a loja responde cada orçamento com o valor certo para o seu pedido, junto com prazo e frete.</p></details>
    <details><summary>Não encontrei o produto que preciso. E agora?</summary><p>Abra o orçamento e use o campo <b>Não encontrou um item?</b>. Descreva a peça e a medida com suas palavras, que a loja inclui na resposta. Você também pode <a href="#contato">falar direto com a loja</a>.</p></details>
    <details><summary>Como sei qual medida escolher?</summary><p>Consulte as <a href="#tabelas">tabelas técnicas</a> com diâmetros e espessuras. Se ficar na dúvida, escreva a aplicação no campo de observações do orçamento que a equipe ajuda a escolher.</p></details>
    <details><summary>Vocês entregam na minha cidade?</summary><p>A GHL entrega para todo o Brasil. O prazo e o valor do frete vêm na resposta do orçamento.</p></details>
-   <details><summary>Preciso fazer cadastro?</summary><p>Não. Basta informar nome e e-mail na hora de enviar o orçamento. Seu orçamento fica salvo neste aparelho enquanto você monta a lista.</p></details>
+   <details><summary>Preciso fazer cadastro?</summary><p>Não precisa de senha. Na área de orçamento você informa os dados da empresa uma vez e eles ficam salvos neste aparelho para os próximos pedidos. Pessoa física também pode pedir.</p></details>
    <details><summary>Vocês fazem prensagem de mangueira hidráulica?</summary><p>Sim. A loja monta mangueiras de 3/16" a 1.1/4" em 2 tramas e até 3/4" em 4 tramas. Informe bitola, comprimento e terminais na <a href="#prensagem">seção de prensagem</a> e o pedido entra no seu orçamento.</p></details>
    <details><summary>Vocês fazem cópia de chaves?</summary><p>Sim, na loja: chaves residenciais, automotivas, tetra e ponto e segredo. <a href="#chaves">Saiba mais</a>.</p></details>
   </div>
@@ -555,9 +555,9 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 </style>
 <footer>
  <div class="wrap">
-  <div><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><polygon points="50,5 88.97,27.5 88.97,72.5 50,95 11.03,72.5 11.03,27.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/><path d="M69.66,36.23 A24,24 0 1 0 73.91,52.09" fill="none" stroke="#071A49" stroke-width="11"/><rect x="51" y="46.5" width="24.5" height="10.5" fill="#E1141B"/></svg><span style="font:800 34px/.8 'Barlow Condensed';color:#fff">GHL<small style="display:block;font:600 10px/1 Barlow;letter-spacing:.33em;margin-top:6px">CONSUMÍVEIS</small></span></div>Soluções em tubos, conexões e fixação para sua obra e indústria. Qualidade em cada fixação.<p style="margin:12px 0 0"><a href="catalogo-ghl.pdf" download style="display:inline;color:#fff;font-weight:700">Baixar catálogo em PDF</a></p></div>
+  <div><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><img src="img/logo-branca.svg" width="112" height="92" alt="GHL Consumíveis"></div>Soluções em tubos, conexões e fixação para sua obra e indústria. Qualidade em cada fixação.<p style="margin:12px 0 0"><a href="catalogo-ghl.pdf" download style="display:inline;color:#fff;font-weight:700">Baixar catálogo em PDF</a></p></div>
   <div><b>Categorias</b><div id="footCats"></div></div>
-  <div><b>Atendimento</b><a href="#catalogo">Catálogo</a><a href="#tabelas">Tabelas técnicas</a><a href="#chaves">Cópias de chaves</a><a href="#contato">Contato e orçamento</a><a href="https://wa.me/5516993768988" target="_blank" rel="noopener">WhatsApp (16) 99376-8988</a><a href="mailto:ghlconsumiveis@outlook.com">ghlconsumiveis@outlook.com</a></div>
+  <div><b>Atendimento</b><a href="#catalogo">Catálogo</a><a href="#tabelas">Tabelas técnicas</a><a href="#chaves">Cópias de chaves</a><a href="orcamento.html">Área de orçamento</a><a href="#contato">Contato</a><a href="https://wa.me/5516993768988" target="_blank" rel="noopener">WhatsApp (16) 99376-8988</a><a href="mailto:ghlconsumiveis@outlook.com">ghlconsumiveis@outlook.com</a></div>
   <p class="base">© <span id="yr"></span> GHL Consumíveis. Imagens ilustrativas. Preços e disponibilidade sob consulta. · <a href="privacidade.html" style="display:inline;text-decoration:underline">Política de privacidade</a></p>
  </div>
 </footer>
@@ -655,7 +655,7 @@ body.hasbar .toast{bottom:96px}
  <aside role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="hd">
    <div class="dtop"><div><h2 id="dTitle">Seu orçamento</h2><p class="sub" id="dSub">Nenhum item ainda</p></div><button class="x" id="cartClose" aria-label="Fechar">×</button></div>
-   <div class="steps" role="tablist"><button role="tab" id="st1" aria-selected="true" data-step="1"><i>1</i>Produtos</button><button role="tab" id="st2" aria-selected="false" data-step="2"><i>2</i>Seus dados</button></div>
+   <div class="steps" role="tablist" hidden><button role="tab" id="st1" aria-selected="true" data-step="1"><i>1</i>Produtos</button><button role="tab" id="st2" aria-selected="false" data-step="2"><i>2</i>Seus dados</button></div>
   </div>
   <div class="pane" id="pane1">
    <div id="items"></div>
@@ -674,7 +674,7 @@ body.hasbar .toast{bottom:96px}
   <div class="pane" id="pane3" hidden></div>
   <div class="ft" id="ft1">
    <div class="tot"><span id="totTxt">0 itens</span><b id="totUn">0 un.</b></div>
-   <button class="btn" id="goStep2" type="button">Continuar para seus dados →</button>
+   <button class="btn" id="goStep2" type="button">Finalizar na área de orçamento →</button>
    <div class="links"><button id="copyOrder" type="button">Copiar lista</button><button id="clearOrder" type="button">Limpar orçamento</button></div>
   </div>
   <div class="ft" id="ft2" hidden>
@@ -1026,7 +1026,7 @@ const setStep = n => {
  step=n; [1,2,3].forEach(k=>$('#pane'+k).hidden = k!==n);
  $('#ft1').hidden = n!==1; $('#ft2').hidden = n!==2;
  $('#st1').setAttribute('aria-selected', n===1); $('#st2').setAttribute('aria-selected', n===2);
- document.querySelector('.steps').hidden = n===3;
+ document.querySelector('.steps').hidden = true;
  if(n===2){ renderSummary(); $('#pane2').scrollTop=0; }
 };
 const renderSummary = () => {
@@ -1073,7 +1073,7 @@ const toStep2 = () => { setStep(2); layerOpen('step2', () => setStep(1)); };
 const toStep1 = () => { if(!layerBack('step2')) setStep(1); };
 document.querySelector('.steps').addEventListener('click', e => { const b=e.target.closest('[data-step]'); if(!b || b.disabled) return; if(b.dataset.step==='2'){ if(step!==2) toStep2(); } else toStep1(); });
 $('#sumBox').addEventListener('click', e => { if(e.target.closest('[data-step]')) toStep1(); });
-$('#goStep2').addEventListener('click', () => { if(cart.length){ toStep2(); $('#oName').focus(); } });
+$('#goStep2').addEventListener('click', () => { if(cart.length){ save(); location.href = 'orcamento.html'; } });
 const drawer=$('#drawer');
 const hideD = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); if(step===3) setStep(1); $('#cartOpen').focus(); };
 const openD = () => { if(step===3) setStep(1); if(drawer.classList.contains('open')) return; drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); layerOpen('drawer', hideD); setTimeout(()=>$('#cartClose').focus(),50); };
@@ -1173,7 +1173,7 @@ const fromHash = () => {
  const h=decodeURIComponent(location.hash.slice(1));
  if(h.startsWith('cat-') && CATS.some(c=>c.id===h.slice(4))) goCat(h.slice(4));
  else if(h.startsWith('add-')){ const id=h.slice(4).split('~')[0], s=h.split('~')[1], p=P.find(x=>x.id===id); if(p){ const z=(s&&p.sizes.includes(s))?s:p.sizes[0]; const f=cart.find(i=>i.id===id&&i.s===z); f?f.q++:cart.push({id,s:z,q:1}); renderCart(); openD(); } history.replaceState(null,'',location.pathname); }
- else if(h==='orcamento') openD();
+ else if(h==='orcamento') location.replace('orcamento.html');
 };
 addEventListener('hashchange', fromHash);
 try { if(!localStorage.getItem('ghl-consent')) $('#consent').hidden=false; } catch(e) { $('#consent').hidden=false; }
