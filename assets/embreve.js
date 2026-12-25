@@ -1,15 +1,16 @@
 /* ============================================================
-   MODO "INAUGURAÇÃO EM BREVE"
-   true  = loja ainda não abriu: esconde os orçamentos e mostra "Avise-me quando abrir"
-   false = loja aberta: o site volta ao normal, com orçamento e tudo
+   LOJA FÍSICA "EM BREVE"
+   true  = a loja física ainda não abriu: mostra a faixa no topo e avisa que
+           prensagem e chaves começam na inauguração. O orçamento e a venda
+           pelo site, com entrega, funcionam normalmente.
+   false = loja física aberta: tudo volta ao normal.
    No dia da inauguração, troque true por false na linha abaixo.
    ============================================================ */
 const EM_BREVE = true;
 
 if (EM_BREVE) (() => {
- const WA = 'https://wa.me/5516993768988?text=' + encodeURIComponent('Olá, GHL Consumíveis! Quero ser avisado quando a loja abrir. Meu nome é ');
- const AVISE = 'Avise-me quando abrir';
- const d = document, all = (s, r) => [...(r || d).querySelectorAll(s)];
+ const WA = 'https://wa.me/5516993768988?text=' + encodeURIComponent('Olá, GHL Consumíveis! Quero ser avisado quando a loja física abrir. Meu nome é ');
+ const d = document, all = s => [...d.querySelectorAll(s)];
  const st = d.createElement('style');
  st.textContent = `
 .eb-bar{background:#E1141B;color:#fff;font:600 16px/1.3 Barlow,sans-serif}
@@ -18,74 +19,47 @@ if (EM_BREVE) (() => {
 .eb-bar a:hover{background:#ffe9e9}
 .eb-box{background:var(--card,#fff);border:1px solid var(--line,#dfe4ee);border-radius:14px;padding:20px;display:grid;gap:12px;justify-items:start}
 .eb-box h3{font:800 26px/1.1 "Barlow Condensed",sans-serif;margin:0}.eb-box p{margin:0}
-.top,.cartbtn,#mbar,#consent,#como-funciona,a[href="orcamento.html"],a[href="#como-funciona"],#hoseForm,.pc .act,
-#pm .buy,#pm ul.ok,.stepper,main.oa,.eb-off{display:none!important}`;
+#hoseForm,.eb-off{display:none!important}`;
  d.head.appendChild(st);
 
  const TXT = [
-  ['Compre por linha de produto', 'Veja o que vai ter na loja'],
-  ['Busque pelo nome, norma ou medida. Escolha a bitola e adicione ao orçamento — enviamos preço e disponibilidade por e-mail ou WhatsApp.', 'Busque pelo nome, norma ou medida e veja o que a loja vai ter na inauguração.'],
-  ['Monte seu pedido e receba o orçamento por e-mail ou WhatsApp.', 'Inauguração em breve.'],
-  [', em diversos padrões, a pronta entrega.', ', em diversos padrões.'],
-  ['Montar orçamento desta linha', AVISE], ['Montar orçamento', AVISE], ['Pedir orçamento', AVISE],
-  ['Escolher medida', 'Ver medidas'],
-  ['Pedir só este item pelo WhatsApp', AVISE],
-  ['Precisa de orçamento?', 'A loja abre em breve'],
-  ['Monte sua lista com medidas e quantidades e receba preço e disponibilidade por e-mail ou WhatsApp.', 'Deixe seu contato no WhatsApp e avisamos quando a GHL abrir em Nuporanga/SP.'],
-  ['e atende clientes', 'e vai atender clientes'], [', com entrega para todo o Brasil', ''], ['a loja fica em', 'a loja vai ficar em'],
-  ['Pronta entrega', 'Inauguração em breve'], ['Enviamos para todo o Brasil', 'Em Nuporanga/SP'],
-  ['Brasil', 'Em breve', '.stats b'], ['entrega em todo o país', 'em Nuporanga/SP'],
-  ['Respostas rápidas para quem está pedindo orçamento pela primeira vez.', 'Respostas rápidas sobre a loja.'],
-  ['Consulte disponibilidade e preços', 'Fale com a loja'],
-  ['Mande sua lista ou dúvida técnica. A mensagem abre pronta no WhatsApp da loja.', 'A loja ainda não abriu, mas você já pode tirar dúvidas ou pedir para ser avisado. A mensagem abre pronta no WhatsApp.'],
-  ['Envie sua lista ou pedido de cotação.', 'Tire suas dúvidas.'], ['Visite nossa loja', 'Onde vai ser a loja'],
-  ['Orçamento de materiais', 'Quero ser avisado da inauguração'],
-  [' Se ficar na dúvida, escreva a aplicação no campo de observações do orçamento que a equipe ajuda a escolher.', ' Se ficar na dúvida, fale com a loja pelo WhatsApp.'],
-  [' e o pedido entra no seu orçamento.', '. O serviço começa na inauguração.'], ['Informe bitola, comprimento e terminais na ', 'Veja as medidas na '],
-  [' Não achou? Descreva o item no orçamento — temos muito mais em estoque.', ' Não achou? Pergunte pelo WhatsApp.']
+  ['a loja fica em', 'a loja física vai abrir em breve em'],
+  ['Visite nossa loja', 'Loja física em breve'],
+  ['Serviço na loja', 'A partir da inauguração'],
+  ['fazemos cópias com alta precisão na loja', 'vamos fazer cópias com alta precisão na loja, a partir da inauguração'],
+  ['Consultar uma cópia', 'Falar com a loja'],
+  ['Sim, na loja: chaves', 'Sim, na loja física, a partir da inauguração: chaves'],
+  ['na loja', 'em breve', '.tile small'],
+  ['Sim. A loja monta mangueiras', 'Sim, a partir da inauguração. A loja vai montar mangueiras'],
+  ['Informe bitola, comprimento e terminais na ', 'Veja as medidas na '], [' e o pedido entra no seu orçamento.', '.'],
+  ['Montamos e prensamos', 'Vamos montar e prensar'], [' Se tiver, traga a mangueira antiga ou a peça como referência.', ''],
+  ['Pedir orçamento', 'Saiba mais', '.slide a[href="#prensagem"]'],
+  ['Serve também para prensagem de mangueira: informe bitola, tramas, comprimento e terminais.', 'Descreva a peça e a medida com suas palavras.']
  ];
- const swap = root => {
-  const w = d.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+ const link = () => `<a class="btn" href="${WA}" target="_blank" rel="noopener">Avise-me quando abrir</a>`;
+
+ d.addEventListener('DOMContentLoaded', () => {
+  const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {
    const p = n.parentElement; if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
    let t = n.nodeValue; for (const [a, b, sel] of TXT) if (t.includes(a) && (!sel || p.matches(sel))) t = t.replace(a, b);
    if (t !== n.nodeValue) n.nodeValue = t;
   }
- };
- const link = (cls) => `<a class="${cls}" href="${WA}" target="_blank" rel="noopener">${AVISE}</a>`;
-
- d.addEventListener('DOMContentLoaded', () => {
-  swap(d.body);
+  const naArea = !!d.getElementById('empForm');
   const bar = d.createElement('div'); bar.className = 'eb-bar';
-  bar.innerHTML = `<div><span>Inauguração em breve em Nuporanga/SP, ao lado da Tri Solda</span>${link('')}</div>`;
+  bar.innerHTML = `<div><span>Loja física em breve em Nuporanga/SP. Pelo site, já vendemos com entrega!</span>${naArea ? '' : '<a href="orcamento.html">Pedir orçamento</a>'}</div>`;
   d.body.prepend(bar);
 
-  /* Prensagem: no lugar do formulário de orçamento */
   const h = d.getElementById('hoseForm');
-  if (h) h.insertAdjacentHTML('afterend', `<div class="eb-box"><h3>O serviço começa na inauguração</h3><p>Já tem uma mangueira para fazer? Peça para ser avisado quando a loja abrir.</p>${link('btn')}</div>`);
+  if (h) h.insertAdjacentHTML('afterend', `<div class="eb-box"><h3>O serviço começa na inauguração</h3><p>Já tem uma mangueira para fazer? Peça para ser avisado quando a loja física abrir.</p>${link()}</div>`);
 
-  /* Dúvidas: tira as de orçamento e entrega, põe a da inauguração */
-  all('#duvidas details').forEach(x => { if (/pedido de orçamento|não mostra preços|Não encontrei o produto|entregam na minha|fazer cadastro/.test(x.firstElementChild.textContent)) x.classList.add('eb-off'); });
   const f = d.querySelector('#duvidas .faq');
-  if (f) f.insertAdjacentHTML('afterbegin', `<details open><summary>Quando a loja vai abrir?</summary><p>Em breve! A data sai primeiro no Instagram <a href="https://www.instagram.com/ghlconsumiveis/" target="_blank" rel="noopener">@ghlconsumiveis</a>. Se preferir, <a href="${WA}" target="_blank" rel="noopener">peça pelo WhatsApp para ser avisado</a>.</p></details>`);
+  if (f) f.insertAdjacentHTML('afterbegin', `<details><summary>Quando a loja física vai abrir?</summary><p>Em breve! Enquanto isso, você já pode comprar pelo site e receber no seu endereço. A data da inauguração sai primeiro no Instagram <a href="https://www.instagram.com/ghlconsumiveis/" target="_blank" rel="noopener">@ghlconsumiveis</a>, ou <a href="${WA}" target="_blank" rel="noopener">peça pelo WhatsApp para ser avisado</a>.</p></details>`);
 
-  /* Contato: sem frete nem horário por enquanto */
-  all('#contato .info > div').forEach(x => { if (/Entrega para todo|Horário/.test(x.textContent)) x.classList.add('eb-off'); });
-  all('#cTopic option').forEach(o => { if (/frete/.test(o.textContent)) o.remove(); });
-  const m = d.getElementById('cMsg'); if (m) m.placeholder = 'Ex.: quero ser avisado quando a loja abrir. Preciso de conexões inox de 2".';
-  all('#pm .lab').forEach(x => { if (x.textContent.trim() === 'Quantidade') x.classList.add('eb-off'); if (/Escolha a medida/.test(x.textContent)) x.firstElementChild.textContent = 'Medidas'; });
-
-  /* Área de orçamento */
-  const oh = d.querySelector('.oh .wrap');
-  if (oh) { d.title = 'Inauguração em breve | GHL Consumíveis'; oh.querySelector('h1').textContent = 'Os orçamentos começam na inauguração'; oh.querySelector('p').textContent = 'A GHL Consumíveis abre em breve em Nuporanga/SP. Peça para ser avisado e veja os produtos no catálogo.'; oh.insertAdjacentHTML('beforeend', `<p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">${link('btn')}<a class="btn sec" href="index.html#catalogo">Ver o catálogo</a></p>`); }
-
-  new MutationObserver(ms => ms.forEach(x => x.addedNodes.forEach(n => { if (n.nodeType === 1) swap(n); }))).observe(d.body, {childList: true, subtree: true});
+  /* Ainda não há balcão: sem horário e sem retirada na loja */
+  all('#contato .info > div').forEach(x => { if (/Horário/.test(x.textContent)) x.classList.add('eb-off'); });
+  const ret = d.querySelector('#eEnt input[value="Retirar na loja"]'), ent = d.querySelector('#eEnt input[value="Entrega"]');
+  if (ret && ent) { ret.closest('label').classList.add('eb-off'); ent.checked = true; ent.dispatchEvent(new Event('change', {bubbles: true})); }
   dispatchEvent(new Event('resize'));
  });
-
- /* Qualquer botão que pediria orçamento abre o WhatsApp com o pedido de aviso */
- d.addEventListener('click', e => {
-  const b = e.target.closest('[data-open-cart],#pmWa,#waFloat,.phero .ctas .btn:first-child,section.cta .btn');
-  if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); open(WA, '_blank', 'noopener');
- }, true);
 })();
