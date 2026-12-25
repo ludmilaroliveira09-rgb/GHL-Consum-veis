@@ -10,13 +10,11 @@ SITE GHL CONSUMÍVEIS — COMO COLOCAR NO AR
    Abra index.html num editor de texto (Bloco de Notas, VS Code) e procure por "CONFIGURAÇÃO DA LOJA".
    Preencha: whatsapp (só números, ex.: 5516999990000), email, endereco e horario.
 
-2) COMPLETAR OS CAMPOS DESTACADOS EM LARANJA
-   - index.html, seção "Quem somos": [ANO DE FUNDAÇÃO] e [CIDADE/REGIÃO]
-   - privacidade.html: [DATA], [RAZÃO SOCIAL], [CNPJ], [ENDEREÇO COMPLETO], [E-MAIL], [PRAZO]
-   Apague os colchetes ao preencher.
+2) DADOS DA LOJA
+   Endereço, CNPJ e ano de fundação já estão preenchidos (index.html, privacidade.html e rodapés).
 
 3) DOMÍNIO
-   Em sitemap.xml e robots.txt, troque "https://ghlconsumiveis.com.br" pelo domínio registrado.
+   Em sitemap.xml e robots.txt, o domínio já está preenchido: https://ghlconsumiveis.com.br
 
 4) PUBLICAR NO NETLIFY (grátis)
    - Acesse app.netlify.com/drop e arraste esta pasta inteira.
