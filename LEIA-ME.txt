@@ -1,7 +1,7 @@
 SITE GHL CONSUMÍVEIS — COMO COLOCAR NO AR
 
 ** NO DIA DA INAUGURAÇÃO **
-   O site está no modo "Inauguração em breve". Para liberar os orçamentos, abra
+   O site avisa que a loja física abre em breve. Para tirar o aviso, abra
    assets/embreve.js e troque  EM_BREVE = true  por  EM_BREVE = false.
 
 0) MUDAR PRODUTOS, MEDIDAS E FOTOS
