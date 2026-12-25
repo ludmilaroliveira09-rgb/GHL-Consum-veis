@@ -1,5 +1,9 @@
 SITE GHL CONSUMÍVEIS — COMO COLOCAR NO AR
 
+** NO DIA DA INAUGURAÇÃO **
+   O site está no modo "Inauguração em breve". Para liberar os orçamentos, abra
+   assets/embreve.js e troque  EM_BREVE = true  por  EM_BREVE = false.
+
 0) MUDAR PRODUTOS, MEDIDAS E FOTOS
    Tudo fica em dados/produtos.js. O começo do arquivo explica, passo a passo,
    como adicionar, tirar ou mudar um produto. O site e as páginas de cada linha
