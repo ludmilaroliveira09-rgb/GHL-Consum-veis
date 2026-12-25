@@ -15,8 +15,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .hd{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 0 var(--red)}
 .hd .wrap{display:flex;align-items:center;gap:18px;min-height:70px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.logo span{display:flex;flex-direction:column}.logo b{font:800 36px/.8 "Barlow Condensed";color:#fff}
-.logo i{font-style:normal;display:flex;align-items:center;gap:6px;font:600 10px/1 Barlow;letter-spacing:.33em;margin-top:6px}.logo em{width:12px;height:3px;background:var(--red)}
+.logo img{height:54px;width:auto;display:block}
 .hd nav{display:flex;gap:4px;margin-left:auto}
 .hd nav a{padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:600;color:#dfe6f7;white-space:nowrap}.hd nav a:hover{background:rgba(255,255,255,.1)}
 @media(max-width:820px){.hd nav{display:none}.hd .btn{margin-left:auto}}
@@ -76,6 +75,6 @@ footer{background:var(--navy2);color:#b9c4e0;padding:40px 0 24px;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
 footer b{color:#fff;font:800 22px/1.1 "Barlow Condensed";display:block;margin-bottom:8px}
 footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
-footer .fl{display:flex;align-items:center;gap:12px}footer .fl span{color:#fff}footer .fl b{font-size:34px;line-height:.8;margin:0}footer .fl i{font-style:normal;font:600 10px/1 Barlow;letter-spacing:.33em;color:#fff}
+footer .fl{display:flex;align-items:center;gap:12px}footer .fl img{height:92px;width:auto}
 footer .base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:13px;margin:0}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
